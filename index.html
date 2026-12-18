@@ -611,7 +611,7 @@
             <span class="eyebrow">Your next step</span>
             <h2>Let’s find your way forward.</h2>
             <p>All sessions focus on English Language. Choose a study plan of at least four weeks, then tell me your preferred start date and time.</p>
-            <div class="booking-detail"><span class="detail-icon" aria-hidden="true">◷</span><span><strong>₦15,000 per week</strong><br>4-week minimum study plan</span></div>
+            <div class="booking-detail"><span class="detail-icon" aria-hidden="true">◷</span><span><strong>₦25,000 per week</strong><br>4-week minimum study plan</span></div>
             <div class="booking-detail"><span class="detail-icon" aria-hidden="true">⌁</span><span><strong>100% online</strong><br>Learn from wherever you are</span></div>
           </div>
           <form class="booking-form" id="booking-form">
@@ -675,9 +675,9 @@
             </div>
             <div class="field full payment-summary" aria-live="polite">
               <h3>Your payment plan</h3>
-              <div class="payment-row"><span>Total for <span id="summary-weeks">4</span> weeks</span><strong id="summary-total">₦60,000</strong></div>
-              <div class="payment-row"><span>Before teaching starts (50%)</span><strong id="summary-upfront">₦30,000</strong></div>
-              <div class="payment-row"><span>After the booked weeks (50%)</span><strong id="summary-balance">₦30,000</strong></div>
+              <div class="payment-row"><span>Total for <span id="summary-weeks">4</span> weeks</span><strong id="summary-total">₦100,000</strong></div>
+              <div class="payment-row"><span>Before teaching starts (50%)</span><strong id="summary-upfront">₦50,000</strong></div>
+              <div class="payment-row"><span>After the booked weeks (50%)</span><strong id="summary-balance">₦50,000</strong></div>
             </div>
             <div class="field full">
               <p class="payment-unavailable">Paystack checkout is not connected yet. For security, payment and booking requests must be enabled through a backend that verifies payments. No payment will be taken and this form cannot submit a session request.</p>
@@ -756,7 +756,7 @@
         return;
       }
 
-      const total = weeks * 15000;
+      const total = weeks * 25000;
       const installment = total / 2;
       document.querySelector("#summary-weeks").textContent = weeks;
       document.querySelector("#summary-total").textContent = formatNaira(total);
