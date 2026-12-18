@@ -171,35 +171,12 @@
       border-radius: 48% 48% 18px 18px;
       background: #dce8c8;
     }
-    .portrait-card::before {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 50% 34%, #704936 0 13%, transparent 13.5%),
-        radial-gradient(ellipse at 50% 42%, #a96243 0 17%, transparent 17.5%),
-        radial-gradient(ellipse at 50% 91%, #245c43 0 34%, transparent 34.5%),
-        linear-gradient(145deg, #dce8c8 2%, #b8d09d 100%);
-      content: "";
-    }
-    .portrait-card::after {
-      position: absolute;
-      right: -17%;
-      bottom: -34%;
-      left: -17%;
-      height: 60%;
-      border-radius: 50% 50% 0 0;
-      background: #245c43;
-      content: "";
-    }
-    .portrait-initial {
-      position: absolute;
-      z-index: 1;
-      top: 31%;
-      left: 50%;
-      color: #fff2dd;
-      font-family: var(--serif);
-      font-size: 38px;
-      transform: translateX(-50%);
+    .portrait-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 27%;
     }
     .art-note {
       position: absolute;
@@ -517,12 +494,12 @@
             <div class="proof-note"><strong>One-to-one English lessons</strong><br>Personal support for your exam goals</div>
           </div>
         </div>
-        <div class="hero-art" aria-label="Illustration representing a friendly online tutor">
+        <div class="hero-art" aria-label="Portrait of Mrs Omilabu, English Language tutor">
           <div class="art-orbit"></div>
-          <div class="portrait-card"><span class="portrait-initial" aria-hidden="true">K</span></div>
+          <div class="portrait-card"><img class="portrait-photo" src="PHOTO-2026-12-18-14-58-56.jpg" alt="Mrs Omilabu, KEBB English Language tutor"></div>
           <div class="art-note"><strong><span class="note-dot"></span>Your next chapter</strong><span>Starts with one good lesson.</span></div>
           <div class="art-sticker">you've<br>got this!</div>
-          <div class="art-caption">Small steps. Strong results.</div>
+          <div class="art-caption">Meet your tutor, Mrs Omilabu.</div>
         </div>
       </div>
     </section>
