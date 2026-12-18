@@ -462,6 +462,23 @@
       outline: 3px solid #78b9e2;
       outline-offset: 3px;
     }
+    .scroll-animations [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .scroll-animations [data-reveal="visible"] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-animations [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -772,6 +789,32 @@
       status.textContent = "Paystack checkout is not configured. No payment or session request was made.";
       status.classList.add("visible");
     });
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealTargets = document.querySelectorAll(
+        ".hero-grid > div, .trust-inner > *, .section-heading, .course-card, .about-visual, .about-copy, .step, .testimonial-heading, .testimonial-card, .booking-copy, .booking-form"
+      );
+      const siblings = new Map();
+      revealTargets.forEach((element) => {
+        const parent = element.parentElement;
+        const order = siblings.get(parent) || 0;
+        siblings.set(parent, order + 1);
+        element.dataset.reveal = "pending";
+        element.style.setProperty("--reveal-delay", `${order * 80}ms`);
+      });
+
+      document.documentElement.classList.add("scroll-animations");
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.dataset.reveal = "visible";
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    }
 
     document.querySelector("#year").textContent = new Date().getFullYear();
   </script>
